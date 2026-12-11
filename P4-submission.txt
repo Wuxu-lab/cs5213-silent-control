@@ -12,6 +12,6 @@ The project uses one OpenBCI EMG channel to operate a message board. A separate
 training page saves personal data and trains the CNN. A completed screen recording
 is embedded in the presentation used for the class demonstration.
 
-The repository is private. Give the instructor access before submitting its link.
+The repository is public and can be viewed without signing in.
 The report distinguishes the earlier 28/30 model validation from the current
 application timing rules and identifies changes from the original P1 requirements.

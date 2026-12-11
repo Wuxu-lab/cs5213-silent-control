@@ -15,7 +15,7 @@ git clone https://github.com/Wuxu-lab/cs5213-silent-control.git
 cd cs5213-silent-control
 ```
 
-The repository is private; use a GitHub account with access. From the repository folder:
+The repository is public. From the repository folder:
 
 ```sh
 npm run build
