@@ -76,7 +76,7 @@ Relax for about one second between actions. The timing rule resolves the pucker/
 - [Evaluation and P1 requirements](docs/evaluation.md): results and acceptance status.
 - [Implementation review](docs/code-review.md): findings and their disposition.
 - [P4 report](docs/P4-report.pdf): final report with demonstration screenshots.
-- [Evidence](docs/evidence/): build output, 39 passing tests, clean-start checks, and model replay.
+- [Evidence](docs/evidence/): fresh-clone build/startup, 39 passing tests, and model replay.
 
 To reproduce the earlier CNN validation result:
 

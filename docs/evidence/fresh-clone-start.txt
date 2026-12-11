@@ -1,0 +1,5 @@
+
+> cs5213-silent-control@1.0.0 start
+> node server.mjs
+
+Open http://127.0.0.1:55479

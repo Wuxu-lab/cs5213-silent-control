@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-10",
+  "repository": "https://github.com/Wuxu-lab/cs5213-silent-control",
+  "commit": "dbb7abd261e10fdab49c20d9ed9b5dc6194e544b",
+  "source": "fresh GitHub clone",
+  "commands": [
+    "npm run build",
+    "npm test",
+    "npm start"
+  ],
+  "tests": 39,
+  "passed": 39,
+  "failed": 0,
+  "pageChecks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 5454
+    },
+    {
+      "path": "/model.html",
+      "status": 200,
+      "bytes": 4320
+    },
+    {
+      "path": "/demo.html",
+      "status": 200,
+      "bytes": 4092
+    },
+    {
+      "path": "/vendor/tf.min.js",
+      "status": 200,
+      "bytes": 1469843
+    }
+  ],
+  "note": "Isolated free ports used to preserve the running personal demo."
+}

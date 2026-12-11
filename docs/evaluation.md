@@ -4,7 +4,7 @@ CS 5213 P4, December 10, 2026. Team: Xu Wu, Yiming Liu, Kepeng Zhou.
 
 ## Working product
 
-A clean source copy, with `dist/`, the virtual environment, and development data removed, built successfully. All 39 tests passed. The server returned HTTP 200 for the original dashboard, training page, demo page, and local TensorFlow bundle; an unknown route returned 404. A BrainFlow synthetic-board check received 252 packets in one second. This verifies the bridge software path without claiming a new physical-board measurement.
+A fresh clone from GitHub built successfully using the README commands. All 39 tests passed. The clone started without `dist/`, a Python environment, or personal calibration data. The server returned HTTP 200 for the original dashboard, training page, demo page, and local TensorFlow bundle; an unknown route returned 404. A BrainFlow synthetic-board check received 252 packets in one second. This verifies the bridge software path without claiming a new physical-board measurement.
 
 The current presentation contains a 55.33-second screen recording. Inspected frames show the following states:
 
@@ -71,4 +71,4 @@ One student outside the three-person team followed the same operating steps, acc
 
 39 tests passed: 22 controller/calibration checks, 16 model/application checks, and one server relay check. The test suite includes original-dashboard behavior as well as the CNN and message-board additions. Synthetic training checks exercise the implementation. They do not estimate a person's gesture accuracy.
 
-Evidence files: `evidence/tests.txt`, `evidence/build.txt`, `evidence/clean-start.json`, and `evidence/synthetic-bridge.txt`. The implementation review is in `code-review.md`.
+Fresh-clone evidence: `evidence/fresh-clone.json`, `evidence/fresh-clone-build.txt`, `evidence/fresh-clone-tests.txt`, and `evidence/fresh-clone-start.txt`. Earlier local-copy evidence: `evidence/tests.txt`, `evidence/build.txt`, `evidence/clean-start.json`, and `evidence/synthetic-bridge.txt`. The implementation review is in `code-review.md`.
