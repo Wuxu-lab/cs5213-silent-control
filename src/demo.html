@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Silent Control · Message Board</title>
+  <link rel="stylesheet" href="/styles.css"><script src="/vendor/tf.min.js"></script><script type="module" src="/demo-app.js"></script>
+</head>
+<body class="demo-page">
+  <header class="topbar"><div class="top-inner"><div class="identity"><span class="brand-mark" aria-hidden="true">≋</span>Silent Control</div><nav class="page-nav"><a href="/model.html">Training</a><a class="nav-active" href="/demo.html">Application demo</a></nav></div></header>
+  <main>
+    <div class="intro"><div><div class="eyebrow">FACIAL GESTURE CONTROL</div><h1>A message, without a word.</h1><p>Pucker briefly to move right. Hold a smile to choose. Repeat the smile to confirm.</p></div><div class="demo-status"><span id="demo-connection" class="small-tag">Waiting for Cyton</span><span id="demo-active" class="small-tag">Inactive</span></div></div>
+    <section class="message-display" aria-live="polite"><span class="eyebrow">YOUR MESSAGE</span><p id="spoken-message">What would you like to say?</p><span id="message-caption">Your confirmed phrase will appear here. Messages stay on this screen.</span></section>
+    <div class="demo-layout">
+      <section class="card phrase-board"><div class="card-head"><div><h2>Message board</h2><p id="selected-phrase">Selected: Yes</p></div><span class="small-tag">3 × 4</span></div>
+        <p id="control-notice" class="control-notice" role="status">Control is off. Click Activate to move.</p>
+        <div id="phrase-grid" class="grid" role="grid" aria-label="Phrase selection board"></div>
+        <section id="message-confirmation" class="confirmation" role="dialog" aria-labelledby="pending-title" hidden><div class="confirm-icon">?</div><div><h3 id="pending-title"></h3><p>Smile for 1.8–3 seconds, then relax to confirm. Open your mouth briefly to cancel.</p></div></section>
+        <p class="model-note">Moves wrap around: right edge → first column; bottom edge → top row.</p>
+        <p id="gesture-timer" class="model-note" role="timer">Brief pucker: 0.3–1 s. Sustained smile: 1.8–3 s.</p>
+        <p id="last-gesture" class="model-note" aria-live="polite">Relax between gestures.</p>
+        <div class="button-row"><button class="primary" id="demo-activate">Activate</button><button id="demo-stop">Stop</button></div>
+      </section>
+      <aside class="sidebar">
+        <section class="card"><h2>Five gestures</h2><dl class="gesture-guide"><div><dt>Brief left pucker</dt><dd>0.3–1 s, then relax → next column</dd></div><div><dt>Pucker forward</dt><dd>Next row ↓</dd></div><div><dt>Sustained smile</dt><dd>1.8–3 s, then relax → choose / confirm</dd></div><div><dt>Brief mouth opening</dt><dd>Cancel selection</dd></div><div><dt>Left, then right pucker</dt><dd>Hold 2+ seconds to toggle control</dd></div></dl><p class="model-note">Relax for 1 second between actions. Similar pucker/smile signals use duration to choose the command; a brief smile may also move right. In-between holds do nothing.</p></section>
+        <section class="card"><div class="card-head"><h2>Connection</h2><span id="demo-model-badge" class="small-tag">No model</span></div><canvas id="demo-wave" width="600" height="120" aria-label="Live EMG waveform"></canvas><p id="demo-model-note" class="model-note">Load your trained model to try gesture control.</p><a href="/model.html">Go to training →</a></section>
+        <section class="card"><h2>Record a run</h2><p class="model-note">Save the received waveform and recognized gestures together. Up to five minutes per run.</p><div class="button-row"><button id="record-run">Record run</button><button id="save-run" disabled>Finish &amp; save</button></div><p id="record-note" class="model-note" role="status">No recording in progress.</p></section>
+      </aside>
+    </div>
+    <section class="recent-messages"><h2>Recent messages</h2><ol id="message-history"><li>No messages yet.</li></ol></section>
+  </main>
+</body>
+</html>

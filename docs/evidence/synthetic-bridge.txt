@@ -1,0 +1,20 @@
+Opening synthetic, channel 1 at 250 Hz…
+[2026-12-10 21:09:35.901] [board_logger] [info] incoming json: {
+    "file": "",
+    "file_anc": "",
+    "file_aux": "",
+    "ip_address": "",
+    "ip_address_anc": "",
+    "ip_address_aux": "",
+    "ip_port": 0,
+    "ip_port_anc": 0,
+    "ip_port_aux": 0,
+    "ip_protocol": 0,
+    "mac_address": "",
+    "master_board": -100,
+    "other_info": "",
+    "serial_number": "",
+    "serial_port": "",
+    "timeout": 0
+}
+Received 252 packets in one second.

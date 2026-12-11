@@ -1,0 +1,17 @@
+Silent Control
+CS 5213 P4
+Xu Wu, Yiming Liu, Kepeng Zhou
+
+Repository: https://github.com/Wuxu-lab/cs5213-silent-control
+Report: docs/P4-report.pdf
+
+The repository includes the application source, README, user guide, user's manual,
+developer documentation, evaluation and review notes, tests, and supporting evidence.
+
+The project uses one OpenBCI EMG channel to operate a message board. A separate
+training page saves personal data and trains the CNN. A completed screen recording
+is embedded in the presentation used for the class demonstration.
+
+The repository is private. Give the instructor access before submitting its link.
+The report distinguishes the earlier 28/30 model validation from the current
+application timing rules and identifies changes from the original P1 requirements.

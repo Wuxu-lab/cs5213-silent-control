@@ -1,0 +1,22 @@
+Silent Control System
+CS 5213 P3
+
+What works
+
+Silent Control uses one channel from an OpenBCI Cyton to control a 3 × 4 grid. The project built from a fresh copy of the ZIP and ran on the test Mac. During a one-second connection check, the board sent 233 packets and the waveform appeared in the browser.
+
+I used facial gestures to turn on control at A1, move to B2, cancel a pending selection, and then mark B2. At the end, B2 was the only marked cell, control was off, and the Cyton was still connected. A simulator lets someone try the same controls without the board.
+
+Calibration takes five examples and five practice trials for each gesture and for neutral. Each class needs four correct practice trials to enable control. After adjusting the Cancel recognizer, I got 26 out of 30 on a replay of the saved practice trials. All six classes met the pass mark.
+
+How it follows the P2 design
+
+The acquisition bridge sends one EMG channel to the recognizer. The recognizer uses the calibration examples to tell gestures from rest. The controller checks whether control is on and whether the signal is present. It then updates the grid, and the browser shows the selection and command feedback. This follows P2's separation of the model, view, and controller.
+
+I left the planned consent-based EMG recorder for a later increment so I could finish the live controls for P3. Raw samples stay in memory. The browser can save the features and timing from completed calibration trials so I can pick up where I left off.
+
+Tests
+
+All 23 automated tests passed. They cover calibration, the two-second mode gesture, the 300 ms pause between commands, grid movement and wraparound, confirmation, cancellation, and signal loss. They also check that control stays off after reconnection, that saved trials can be reopened, and that the bridge delivers one channel to the browser.
+
+I used the saved practice trials while adjusting Cancel. Independent accuracy, response time, and false triggers at rest are still open measurements from P1.

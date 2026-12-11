@@ -1,0 +1,47 @@
+{
+  "evaluation": "Earlier CNN validation; before demo timing rules",
+  "total": 30,
+  "correct": 28,
+  "accuracy": 0.9333333333333333,
+  "byClass": {
+    "neutral": {
+      "total": 5,
+      "correct": 5
+    },
+    "horizontal": {
+      "total": 5,
+      "correct": 5
+    },
+    "vertical": {
+      "total": 5,
+      "correct": 5
+    },
+    "confirm": {
+      "total": 5,
+      "correct": 4
+    },
+    "cancel": {
+      "total": 5,
+      "correct": 4
+    },
+    "mode": {
+      "total": 5,
+      "correct": 5
+    }
+  },
+  "falseTriggers": 0,
+  "restSeconds": 19.747999999999998,
+  "independentTestTrials": 0,
+  "misses": [
+    {
+      "expected": "cancel",
+      "predicted": "neutral",
+      "reason": "No complete gesture detected"
+    },
+    {
+      "expected": "confirm",
+      "predicted": "unknown",
+      "reason": "Mode hold below two seconds"
+    }
+  ]
+}

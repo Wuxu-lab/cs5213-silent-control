@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Silent Control</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="identity"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Silent Control</span>
+      </div>
+      <div class="connection" aria-live="polite">
+        <span class="status-pill" id="mode-state"><i></i><span>Inactive</span></span>
+        <span class="status-pill" id="signal-state"><i></i><span>Waiting for signal</span></span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Silent Control</h1>
+        <p>Move and select with facial EMG. <a href="/model.html">Personal CNN</a></p>
+      </div>
+      <label class="source-label">Input source
+        <select id="source">
+          <option value="simulation">Simulation</option>
+          <option value="live">OpenBCI</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="workbench">
+      <section class="card grid-card" aria-labelledby="grid-title">
+        <div class="card-head">
+          <div>
+            <h2 id="grid-title">Demo grid</h2>
+            <p id="selected-cell">Selected A1</p>
+          </div>
+          <span id="marked-count" class="small-tag">0 marked</span>
+        </div>
+        <div class="grid" id="grid" aria-label="Grid cells"></div>
+        <section id="confirmation" class="confirmation" role="dialog" aria-labelledby="confirm-title" hidden>
+          <div class="confirm-icon" aria-hidden="true">✓</div>
+          <div><h3 id="confirm-title"></h3><p>Use Confirm to apply the change or Cancel to close this box.</p></div>
+        </section>
+        <div class="grid-foot">
+          <span>Commands</span>
+          <div id="feedback" aria-live="polite" class="feedback"><span class="empty">Waiting for a command</span></div>
+        </div>
+        <p id="action" class="action" aria-live="polite"></p>
+      </section>
+
+      <div class="sidebar">
+        <section class="card signal-card" aria-labelledby="channel-title">
+          <div class="card-head">
+            <div><h2 id="channel-title">EMG signal</h2><p id="channel-note">Simulated channel</p></div>
+            <span class="signal-label" id="calibration-badge">Uncalibrated</span>
+          </div>
+          <canvas id="wave" width="720" height="172" role="img" aria-label="Live EMG waveform"></canvas>
+          <p id="setup-message" class="setup-message" aria-live="polite">Calibrate before using gestures.</p>
+          <div class="button-row">
+            <button class="primary" id="calibrate">Calibrate simulator</button>
+            <button id="activate" disabled>Activate</button>
+            <button id="stop" disabled>Stop</button>
+          </div>
+          <div id="practice-results" class="practice" hidden></div>
+          <div id="short-cancel-row" class="button-row" hidden><button id="short-cancel">Retry Cancel only</button></div>
+          <details id="practice-diagnostics" hidden>
+            <summary>Trial details</summary>
+            <ul id="diagnostic-list"></ul>
+            <button id="export-trials">Export trial features</button>
+          </details>
+        </section>
+
+        <section class="card controls-card" id="simulation" aria-labelledby="simulation-title">
+          <div class="card-head"><div><h2 id="simulation-title">Simulated gestures</h2><p>Choose a gesture to try.</p></div></div>
+          <div class="gesture-buttons" id="gesture-buttons"></div>
+          <p id="replay-status" class="replay-status" aria-live="polite">Ready for playback</p>
+          <label class="signal-settings">Test signal
+            <select id="signal-test">
+              <option value="connected">Connected</option>
+              <option value="paused">Pause samples</option>
+              <option value="disconnected">Disconnect</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card live-card" id="live" aria-labelledby="live-title" hidden>
+          <div class="card-head"><div><h2 id="live-title">Live calibration</h2><p id="live-progress">For each gesture and for rest, collect five examples and do five practice trials.</p></div></div>
+          <label class="checkpoint-choice"><input id="keep-calibration" type="checkbox"> Save progress in this browser</label>
+          <p id="checkpoint-status" class="checkpoint-status" aria-live="polite"></p>
+          <p class="checkpoint-status" id="calibration-backup" hidden><a id="download-calibration-backup" download="OpenBCI-calibration-backup.json">Download earlier trials</a></p>
+          <div id="motion-prompts" class="motion-prompts"></div>
+          <div id="reset-trials-row" class="button-row" hidden><button id="reset-trials">Start over</button></div>
+          <div id="trial-panel" class="trial-panel" hidden>
+            <div class="trial-label" id="trial-label"></div>
+            <p id="trial-cue" aria-live="polite"></p>
+            <div class="button-row"><button id="begin-trial" class="primary">Start trial</button><button id="pause-trials">Pause calibration</button></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

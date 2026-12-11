@@ -1,0 +1,51 @@
+✔ starts inactive and requires calibration and a live signal (6.313833ms)
+✔ practice requires four correct trials per class (3.317667ms)
+✔ inactive control ignores grid gestures (3.407ms)
+✔ mode toggle needs a two-second hold and release (2.98525ms)
+✔ signal interruption breaks a mode hold (2.81475ms)
+✔ both grid axes wrap (2.83725ms)
+✔ a held gesture moves the grid once (2.71675ms)
+✔ unknown gestures leave the grid alone (2.440542ms)
+✔ confirm and cancel a mark (1.8465ms)
+✔ confirmation requires a selection (0.077959ms)
+✔ new feedback leaves earlier feedback visible (1.860084ms)
+✔ stop and signal loss turn control off (1.787833ms)
+✔ live calibration schedules examples and practice for every class (0.617ms)
+✔ five minutes at rest produce zero commands in either mode (8.989417ms)
+✔ pausing keeps finished trials (0.065042ms)
+✔ retrying two gestures keeps the other trials (2.741959ms)
+✔ checkpoints keep completed trial features (0.432542ms)
+✔ saved features give the same scores as raw trials (2.500083ms)
+✔ live recognition bridges brief signal dips (2.991417ms)
+✔ short-open Cancel changes only its own capture window (3.462083ms)
+✔ Cancel accepts a short open just over one second (2.868959ms)
+✔ the English interface loads saved Chinese gesture labels (0.227667ms)
+
+============================
+Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dramatically, install our node backend, visit https://github.com/tensorflow/tfjs-node for more details. 
+============================
+✔ CNN keeps all earlier examples and archives practice without changing the legacy object (2.725166ms)
+✔ collection saves waveform, balances classes, and rejects dropped sample trials (0.525708ms)
+✔ training preparation ignores final test and fits normalization only on training (26.230166ms)
+✔ a revision archives scores and tests while preserving training and adding a new round (14.316209ms)
+✔ CNN topology is small and saved weights give identical predictions (288.249583ms)
+✔ rejections count as missed gestures and rest false commands are counted (0.479708ms)
+✔ message board needs confirmation, preserves the previous message on cancel, and repeats phrases (0.757959ms)
+✔ independently tested status requires complete results, high accuracy and zero rest commands (9.652834ms)
+✔ adding earlier practice preserves originals, does not duplicate trials, and leaves held-out data alone (12.477792ms)
+✔ adaptive detection handles baseline changes and keeps a two-part gesture together (0.34ms)
+✔ training can use a resting tail cut short by capture but validation never fabricates missing samples (0.143875ms)
+✔ a trained model can be tried without claiming an independent test pass (6.435292ms)
+✔ the pucker/smile guard rejects close decisions without changing other pairs (0.057917ms)
+✔ demo timing resolves pucker/smile confusion with separate short and long windows (0.139167ms)
+✔ demo timing preserves other gestures and rejects uncertain gesture families (0.0465ms)
+✔ timed streaming waits for release, moves once and requires two long gestures to display a message (0.141417ms)
+✔ the browser receives one sample channel (21.6185ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 520.046666

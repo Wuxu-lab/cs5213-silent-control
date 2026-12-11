@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>无声控制 · CNN 训练</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/tf.min.js"></script>
+  <script type="module" src="/model-app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner"><strong>无声控制</strong><span id="connection">等待连接 Cyton</span></div></header>
+  <main>
+    <div class="intro"><div><h1>训练你的手势模型</h1><p>在这里采集动作、训练模型并测试准确率。应用演示使用独立页面。</p></div><nav class="page-nav"><a class="nav-active" href="/model.html">模型训练</a><a href="/demo.html">应用演示 ↗</a></nav></div>
+    <div class="workbench">
+      <div class="sidebar">
+        <section class="card">
+          <div class="card-head"><div><h2>采集进度</h2><p id="dataset-note"></p></div><span class="small-tag">仅保存在本机</span></div>
+          <p id="save-status" role="status"></p>
+          <div class="table-scroll"><table id="counts"></table></div>
+          <p class="model-note">可以分批采集。保持电极位置不变，每次动作后充分放松。开始验证和最终测试前先休息一下。</p>
+          <div class="button-row"><button id="collect-train">采集训练数据</button><button id="collect-validation">采集验证数据</button><button id="collect-test">采集最终测试数据</button></div>
+          <div id="capture-panel" class="trial-panel" hidden><div id="trial-title" class="trial-label"></div><p id="cue" aria-live="polite"></p><div class="button-row"><button id="start-trial" class="primary">开始本次采集</button><button id="pause">暂停采集</button></div></div>
+          <div class="button-row model-actions"><button id="include-legacy">将旧练习加入训练集</button><button id="export">下载数据与模型备份</button><button id="import-button">导入备份</button><input id="import" type="file" accept="application/json,.json" aria-label="导入备份" hidden></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h2>训练并固定模型</h2><p>两层一维卷积 · 5,185 个参数</p></div></div>
+          <p class="model-note">CNN 根据动作的幅度、波形变化和持续时间识别手势。旧记录继续保留，新采集还会保存 Cyton 传来的滤波后波形。</p>
+          <div class="button-row"><button id="train" class="primary">训练并固定 CNN</button><button id="revision">增加一轮训练数据</button></div>
+          <p id="training-status" role="status" class="model-note">请先完成训练数据和验证数据的采集。</p>
+          <p id="model-status" class="model-note"></p>
+        </section>
+        <section class="card">
+          <h2>识别结果</h2><p class="model-note">验证数据用于选择模型。最终测试数据不参与训练或调整阈值。漏识别和拒绝识别的动作也计为错误。</p>
+          <p id="result-summary" role="status">尚未开始最终测试。</p>
+          <div id="metrics" class="table-scroll"></div>
+          <details><summary>查看误判分布和逐次结果</summary><div id="confusion" class="table-scroll"></div><ol id="trial-results"></ol></details>
+          <p class="model-note">独立测试目标：总准确率至少 90%，每类至少答对 8/10 次，静息期间没有误触发。这个短测试反映当前佩戴条件下的表现。</p>
+        </section>
+      </div>
+      <div class="sidebar">
+        <section class="card"><h2>肌电信号</h2><p class="model-note">OpenBCI · 通道 1 · 标称采样率 250 Hz</p><canvas id="model-wave" width="720" height="180" aria-label="实时肌电波形"></canvas><p id="recognition" class="model-note">等待动作。</p></section>
+        <section class="card"><h2>应用演示</h2><p class="model-note">用面部动作在短语板上选择想表达的话。采集、训练和测试都在当前页面完成。</p><a class="demo-link" href="/demo.html">打开短语板 ↗</a><p id="demo-availability" class="model-note">训练完成后即可试用当前模型，最终测试可以之后进行。</p></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
